@@ -1,67 +1,58 @@
-# YouTube Video Downloader
+# ytd-mac
 
-Interfaz local basica para descargar videos de YouTube con `yt-dlp`.
+Aplicación local para descargar videos con audio en MP4 o extraer el audio en MP3, creada exclusivamente para macOS con Apple Silicon.
 
-## Requisitos
+## Descargar
 
-- Python 3.10 o superior
-- `ffmpeg` para convertir audio a MP3 y unir video y audio
+La forma más sencilla de instalarla es descargar el archivo DMG desde [Releases](https://github.com/oraculoweb/ytd-mac/releases/latest).
 
-## Instalacion
+1. Abre `ytd-mac-1.0.0-macos-arm64.dmg`.
+2. Arrastra `ytd-mac.app` a `Aplicaciones`.
+3. La primera vez, haz clic derecho sobre la aplicación y elige **Abrir**.
 
-Instala la dependencia de Python:
+La aplicación no está notarizada porque este proyecto no utiliza una membresía de pago de Apple Developer. Por eso macOS puede mostrar una advertencia de seguridad en el primer inicio.
 
-```powershell
-python -m pip install -r requirements.txt
-```
+## Funciones
 
-Instala FFmpeg:
+- Video con audio en un único archivo MP4.
+- Extracción opcional de audio en MP3.
+- Carpeta de destino configurable.
+- FFmpeg, Deno, Python y yt-dlp incluidos: el usuario no necesita instalarlos.
+- Comprobación de nuevas versiones desde GitHub Releases.
+- Compilación nativa para Apple Silicon (`arm64`), sin Rosetta.
 
-### Windows
+## Uso responsable
 
-Descargalo desde [ffmpeg.org](https://ffmpeg.org/download.html) y agrega la
-carpeta que contiene `ffmpeg.exe` al `PATH`.
+Descarga únicamente contenido propio, de dominio público o para el que tengas autorización. El usuario es responsable de respetar los derechos de autor y las condiciones de los servicios utilizados.
 
-Si utilizas Chocolatey:
+## Desarrollo
 
-```powershell
-choco install ffmpeg
-```
+Requisitos para compilar:
 
-### macOS
-
-```bash
-brew install ffmpeg
-```
-
-### Ubuntu/Debian
+- Mac con Apple Silicon.
+- macOS 12 o posterior.
+- Python 3.10 o posterior con Tkinter.
+- Xcode Command Line Tools.
 
 ```bash
-sudo apt update
-sudo apt install ffmpeg
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+./scripts/build_macos.sh
 ```
 
-Comprueba que FFmpeg esta disponible:
+El DMG se genera en `release/`.
 
-```powershell
-ffmpeg -version
-```
+## Proyecto original
 
-## Uso
+Este proyecto deriva de [CarlesFor/descargar-videos-yt](https://github.com/CarlesFor/descargar-videos-yt), creado por CarlesFor y publicado bajo licencia MIT.
 
-```powershell
-python app.py
-```
+Se conserva el copyright y la licencia originales. Las modificaciones, el empaquetado autónomo y la adaptación exclusiva para macOS son mantenidos por Juan Tello (`oraculoweb`).
 
-Pega la URL, elige `Video + audio` o `Solo audio MP3`, selecciona una carpeta si no quieres usar `downloads/`, y pulsa `Descargar`.
-Usa `Actualizar yt-dlp` para instalar la ultima version de `yt-dlp` desde la propia app.
+## Componentes de terceros
 
-El modo `Video + audio` intenta descargar MP4 con video H.264 y audio M4A/AAC cuando YouTube lo ofrece. Algunos archivos pueden no abrirse en el reproductor de Windows, aunque editores como CapCut si los acepten.
+La aplicación incluye yt-dlp, FFmpeg y otros componentes. Consulta [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) y [FFMPEG_BUILD.md](FFMPEG_BUILD.md).
+Los textos legales completos que acompañan a FFmpeg y LAME están en [`licenses/`](licenses/).
 
-## Si YouTube da errores
+## Licencia
 
-YouTube cambia a menudo. Si una descarga falla, prueba primero a actualizar `yt-dlp`:
-
-```powershell
-python -m pip install -U yt-dlp
-```
+El código derivado conserva la [licencia MIT](LICENSE) del proyecto original.

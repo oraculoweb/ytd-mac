@@ -1,3 +1,12 @@
+.DS_Store
+.venv/
 __pycache__/
 *.py[cod]
+.build/
+build/
+dist/
+release/
+vendor/
 downloads/
+backup/
+*.spec.bak
